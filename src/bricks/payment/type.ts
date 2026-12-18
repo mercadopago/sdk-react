@@ -317,14 +317,17 @@ export interface IPaymentFormData {
    */
   selectedPaymentMethod: TPaymentBrickPaymentType;
   /**
-   * Required. Information returned at onSubmit.
+   * Required. Information returned at onSubmit. It is `null` for Mercado Pago Wallet payments (`wallet_purchase`).
    *
    * @see {@link https://www.mercadopago.com/developers/en/docs/checkout-bricks/payment-brick/payment-submission/other-payment-methods Returned data} documentation.
+   * @see {@link https://github.com/mercadopago/sdk-js/blob/main/docs/bricks/payment-guest.md#paymentformdata PaymentFormData} documentation.
    */
-  formData: ICardPaymentFormData<ICardPaymentBrickPayer> &
-    ICardPaymentFormData<ISavedCardPayer> &
-    TicketFormData &
-    IFormDataAdditionalInfo;
+  formData:
+    | (ICardPaymentFormData<ICardPaymentBrickPayer> &
+        ICardPaymentFormData<ISavedCardPayer> &
+        TicketFormData &
+        IFormDataAdditionalInfo)
+    | null;
   /**
    * Optional. Bin of the card entered by the user.
    *
