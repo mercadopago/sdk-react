@@ -2,6 +2,7 @@ import React from 'react';
 import { render } from '@testing-library/react';
 import { Payment } from '../../index';
 import { MercadoPagoInstance } from '../../mercadoPago/initMercadoPago';
+import { IPaymentFormData } from './type';
 
 describe('Test Payment Brick Component', () => {
   test('should found the id of Payment Brick div', async () => {
@@ -71,5 +72,15 @@ describe('Test Payment Brick Component', () => {
     );
 
     expect(element.container.querySelector('#paymentBrick_container')).toBeTruthy();
+  });
+  test('should accept formData null for Mercado Pago Wallet payments', () => {
+    // The Brick sends formData: null for wallet_purchase; tsc fails here if formData is not nullable.
+    const walletPurchase: IPaymentFormData = {
+      paymentType: 'wallet_purchase',
+      selectedPaymentMethod: 'wallet_purchase',
+      formData: null,
+    };
+
+    expect(walletPurchase.formData).toBeNull();
   });
 });
